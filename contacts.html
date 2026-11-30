@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Contacts | RESQMAP</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="resq-page">
+
+    <header class="resq-topbar">
+        <a href="dashboard.html" class="resq-brand">RESQMAP</a>
+        <a href="login.html" class="resq-logout">Logout</a>
+    </header>
+
+    <main class="resq-container">
+        <section class="resq-heading">
+            <span class="resq-eyebrow">GET HELP WHEN YOU NEED IT</span>
+            <h1>Emergency Contacts</h1>
+            <p>Find important emergency hotlines and services during a disaster.</p>
+        </section>
+
+        <section class="emergency-call-banner">
+            <div>
+                <span>National Emergency Hotline</span>
+                <h2>Call 911</h2>
+                <p>For urgent police, fire, and medical emergencies.</p>
+            </div>
+            <a href="tel:911" class="call-button"> <span>☎</span> Call 911</a>
+        </section>
+
+        <div class="resq-search">
+            <span>⌕</span>
+            <input type="text" id="contactSearch"
+                   placeholder="Search emergency contacts...">
+        </div>
+
+        <section class="resq-section">
+            <div class="resq-section-title">
+                <h2>Emergency Services</h2>
+                <span>Important hotlines</span>
+            </div>
+
+            <div class="resq-card-grid" id="contactList">
+
+                <article class="resq-card contact-card">
+                    <div class="resq-card-icon blue-icon">🚓</div>
+                    <div class="resq-card-content">
+                        <span class="resq-category">POLICE</span>
+                        <h3>Police Emergency</h3>
+                        <p>For crimes, security threats, and police assistance.</p>
+                        <strong>911</strong>
+                        <a href="tel:911" class="resq-card-button">Call Now</a>
+                    </div>
+                </article>
+
+                <article class="resq-card contact-card">
+                    <div class="resq-card-icon red-icon">🚒</div>
+                    <div class="resq-card-content">
+                        <span class="resq-category">FIRE DEPARTMENT</span>
+                        <h3>Fire Emergency</h3>
+                        <p>For fires, rescue operations, and fire-related emergencies.</p>
+                        <strong>911</strong>
+                        <a href="tel:911" class="resq-card-button">Call Now</a>
+                    </div>
+                </article>
+
+                <article class="resq-card contact-card">
+                    <div class="resq-card-icon green-icon">🚑</div>
+                    <div class="resq-card-content">
+                        <span class="resq-category">MEDICAL</span>
+                        <h3>Medical Emergency</h3>
+                        <p>For urgent medical assistance and emergency response.</p>
+                        <strong>911</strong>
+                        <a href="tel:911" class="resq-card-button">Call Now</a>
+                    </div>
+                </article>
+
+                <article class="resq-card contact-card">
+                    <div class="resq-card-icon orange-icon">❤️</div>
+                    <div class="resq-card-content">
+                        <span class="resq-category">RED CROSS</span>
+                        <h3>Philippine Red Cross</h3>
+                        <p>For humanitarian assistance and disaster response information.</p>
+                        <strong>143</strong>
+                        <a href="tel:143" class="resq-card-button">Call Now</a>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <div class="resq-note">
+            <strong>Important reminder</strong>
+            <p>Contact details may change. Verify local emergency numbers with the official Cebu City authorities. For immediate emergencies, call 911.</p>
+        </div>
+    </main>
+
+    <nav class="resq-bottom-nav">
+        <a href="dashboard.html"><span>⌂</span>Home</a>
+        <a href="map.html"><span>⌖</span>Map</a>
+        <a href="contacts.html" class="active"><span>☎</span>Contacts</a>
+        <a href="alerts.html"><span>⚠</span>Alerts</a>
+    </nav>
+
+    <script>
+        const contactSearch = document.getElementById("contactSearch");
+        const contactCards = document.querySelectorAll(".contact-card");
+
+        contactSearch.addEventListener("input", function () {
+            const searchValue = this.value.toLowerCase();
+
+            contactCards.forEach(card => {
+                card.style.display = card.innerText.toLowerCase().includes(searchValue)
+                    ? "flex" : "none";
+            });
+        });
+    </script>
+
+</body>
+</html>

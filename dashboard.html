@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RESQMAP - Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-page">
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">📍</div>
+            <div>
+                <h2>RESQMAP</h2>
+                <small>Emergency Response System</small>
+            </div>
+        </div>
+
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </header>
+
+    <main class="dashboard">
+
+        <section class="welcome-section">
+            <div>
+                <span class="welcome-label">YOUR SAFETY MATTERS</span>
+                <h1>Welcome to RESQMAP!</h1>
+                <p>Be prepared. Stay informed. Stay safe.</p>
+            </div>
+            <div class="welcome-icon">🛡️</div>
+        </section>
+
+        <section class="alert">
+            <div class="alert-icon">⚠️</div>
+            <div class="alert-content">
+                <h3>Emergency Information</h3>
+                <p>Stay updated with important disaster announcements and safety information.</p>
+                <a href="alerts.html">View announcements →</a>
+            </div>
+        </section>
+
+        <section class="section-heading">
+            <div>
+                <h2>Emergency Resources</h2>
+                <p>Find the help and information you need.</p>
+            </div>
+        </section>
+
+        <div class="feature-grid">
+
+            <a href="map.html" class="feature-card">
+                <div class="feature-icon blue">📍</div>
+                <h3>Find Locations</h3>
+                <p>Locate nearby hospitals, evacuation centers, and safe areas.</p>
+                <span class="card-link">Explore map →</span>
+            </a>
+
+            <a href="contacts.html" class="feature-card">
+                <div class="feature-icon red">📞</div>
+                <h3>Emergency Contacts</h3>
+                <p>Access important emergency hotlines and contact numbers.</p>
+                <span class="card-link">View contacts →</span>
+            </a>
+
+            <a href="disaster-info.html" class="feature-card">
+                <div class="feature-icon green">📖</div>
+                <h3>Disaster Information</h3>
+                <p>Learn safety guidelines and disaster preparedness tips.</p>
+                <span class="card-link">Learn more →</span>
+            </a>
+
+            <a href="alerts.html" class="feature-card">
+                <div class="feature-icon orange">🔔</div>
+                <h3>Emergency Alerts</h3>
+                <p>Check important announcements and emergency updates.</p>
+                <span class="card-link">Check alerts →</span>
+            </a>
+
+        </div>
+
+        <section class="quick-help">
+            <div class="quick-help-icon">🚨</div>
+            <div>
+                <h3>Need Emergency Assistance?</h3>
+                <p>Find emergency contacts and nearby response facilities.</p>
+                <a href="contacts.html">Get emergency help →</a>
+            </div>
+        </section>
+
+        <section id="adminSection" class="admin-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Administration</h2>
+                    <p>Manage RESQMAP resources and information.</p>
+                </div>
+            </div>
+
+            <a href="admin.html" class="admin-card">
+                <span class="admin-icon">⚙️</span>
+                <div>
+                    <h3>Manage Emergency Locations</h3>
+                    <p>Add, update, or remove emergency facilities.</p>
+                </div>
+                <span class="admin-arrow">→</span>
+            </a>
+        </section>
+
+        <footer class="dashboard-footer">
+            <p>RESQMAP © 2026</p>
+            <small>Be prepared. Stay safe.</small>
+        </footer>
+
+    </main>
+
+   <nav class="resq-bottom-nav">
+        <a href="dashboard.html" class="active"><span>⌂</span>Home</a>
+        <a href="map.html"><span>⌖</span>Map</a>
+        <a href="contacts.html" ><span>☎</span>Contacts</a>
+        <a href="alerts.html"><span>⚠</span>Alerts</a>
+    </nav>
+
+    <script>
+        if (localStorage.getItem("loggedIn") !== "true") {
+            window.location.href = "login.html";
+        }
+
+        if (localStorage.getItem("role") !== "admin") {
+            document.getElementById("adminSection").style.display = "none";
+        }
+
+        function logout() {
+            localStorage.removeItem("loggedIn");
+            localStorage.removeItem("role");
+            window.location.href = "login.html";
+        }
+    </script>
+
+</body>
+</html>

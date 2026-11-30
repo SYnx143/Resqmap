@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RESQMAP - Interactive Map</title>
+
+    <link href="https://api.mapbox.com/mapbox-gl-js/v3.16.0/mapbox-gl.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/map.css">
+</head>
+
+<body>
+
+    <header class="map-header">
+        <a href="dashboard.html" class="back-btn">←</a>
+
+        <div>
+            <h2>RESQMAP</h2>
+            <p>Emergency Resource Map</p>
+        </div>
+    </header>
+
+<div class="search-container">
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search location..."
+        autocomplete="off"
+    >
+
+    <button onclick="searchLocation()">Search</button>
+
+    <div id="searchSuggestions" class="search-suggestions"></div>
+</div>
+
+    <div class="filters">
+        <button onclick="filterLocations('all')">All</button>
+        <button onclick="filterLocations('Hospital')">Hospitals</button>
+        <button onclick="filterLocations('Evacuation Center')">Evacuation</button>
+        <button onclick="filterLocations('Safe Area')">Safe Areas</button>
+        <button onclick="filterLocations('Relief Center')">Relief</button>
+    </div>
+
+    <main class="map-container">
+        <div id="map"></div>
+    </main>
+
+    <div class="map-info">
+        <h3>Emergency Locations</h3>
+        <p>Tap a map marker to view facility information.</p>
+        <p>Tap the location button on the map to show your current position.</p>
+    </div>
+
+    <div id="locationPanel" class="location-panel">
+
+        <div class="panel-header">
+            <h2>Location Details</h2>
+
+            <button
+                class="close-btn"
+                onclick="closePanel()"
+                aria-label="Close details"
+            >
+                ✕
+            </button>
+        </div>
+
+        <div class="panel-content">
+
+            <h2 id="locationName">Location Name</h2>
+
+            <span id="locationType">Location Type</span>
+
+            <hr>
+
+            <h3>Information</h3>
+
+            <div class="detail-item">
+                <strong>Address</strong>
+                <p id="locationAddress"></p>
+            </div>
+
+            <div class="detail-item">
+                <strong>Contact Number</strong>
+                <p id="locationContact"></p>
+            </div>
+
+            <div class="detail-item">
+                <strong>Capacity</strong>
+                <p id="locationCapacity"></p>
+            </div>
+
+            <button
+                class="direction-btn"
+                id="directionButton"
+                onclick="getDirections()"
+            >
+                Get Walking Directions
+            </button>
+
+            
+<div id="routeSummary" class="route-summary">
+
+    <h3>Walking Directions</h3>
+
+    <div class="route-info-card">
+        <span class="route-icon">🚶</span>
+        <div>
+            <small>Travel Mode</small>
+            <strong>Walking</strong>
+        </div>
+    </div>
+
+    <div class="route-info-card">
+        <span class="route-icon">📍</span>
+        <div>
+            <small>Distance</small>
+            <strong id="routeDistance">--</strong>
+        </div>
+    </div>
+
+    <div class="route-info-card">
+        <span class="route-icon">🕒</span>
+        <div>
+            <small>Estimated Time</small>
+            <strong id="routeTime">--</strong>
+        </div>
+    </div>
+
+    <p class="route-note">
+        Estimated walking route. Actual travel time may vary depending on road conditions.
+    </p>
+
+</div>
+
+
+        </div>
+    </div>
+
+ 
+
+    <script src="https://api.mapbox.com/mapbox-gl-js/v3.16.0/mapbox-gl.js"></script>
+    <script src="js/map.js"></script>
+   <nav class="resq-bottom-nav">
+        <a href="dashboard.html"><span>⌂</span>Home</a>
+        <a href="map.html"  class="active"><span>⌖</span>Map</a>
+        <a href="contacts.html"><span>☎</span>Contacts</a>
+        <a href="alerts.html"><span>⚠</span>Alerts</a>
+    </nav>
+</body>
+</html>

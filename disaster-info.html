@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disaster Information | RESQMAP</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="resq-page">
+
+    <header class="resq-topbar">
+        <a href="dashboard.html" class="resq-brand">RESQMAP</a>
+        <a href="login.html" class="resq-logout">Logout</a>
+    </header>
+
+    <main class="resq-container">
+
+        <section class="resq-heading">
+            <span class="resq-eyebrow">BE INFORMED. BE PREPARED.</span>
+            <h1>Disaster Information</h1>
+            <p>Learn how to prepare for disasters and protect yourself and your family.</p>
+        </section>
+
+        <section class="disaster-intro">
+            <div>
+                <h2>Know What To Do</h2>
+                <p>Understanding disaster risks can help you make safer decisions before, during, and after an emergency.</p>
+            </div>
+            <div class="disaster-intro-icon">🛡️</div>
+        </section>
+
+        <section class="resq-section">
+            <div class="resq-section-title">
+                <h2>Common Disasters</h2>
+                <span>Learn the safety guidelines</span>
+            </div>
+
+            <div class="disaster-grid">
+
+                <article class="resq-card disaster-card">
+                    <div class="disaster-image flood-image">🌧️</div>
+                    <div class="resq-card-content">
+                        <span class="resq-category">FLOOD</span>
+                        <h3>Flooding</h3>
+                        <p>Flooding happens when water covers normally dry land due to heavy rainfall or overflowing waterways.</p>
+                        <button class="resq-card-button"
+                                onclick="showGuide('flood')">View Safety Guide</button>
+                    </div>
+                </article>
+
+                <article class="resq-card disaster-card">
+                    <div class="disaster-image landslide-image">⛰️</div>
+                    <div class="resq-card-content">
+                        <span class="resq-category">LANDSLIDE</span>
+                        <h3>Landslide</h3>
+                        <p>A landslide occurs when soil, rocks, or debris move down a slope, often after heavy rain.</p>
+                        <button class="resq-card-button"
+                                onclick="showGuide('landslide')">View Safety Guide</button>
+                    </div>
+                </article>
+
+                <article class="resq-card disaster-card">
+                    <div class="disaster-image typhoon-image">🌀</div>
+                    <div class="resq-card-content">
+                        <span class="resq-category">TYPHOON</span>
+                        <h3>Typhoon</h3>
+                        <p>A typhoon is a strong tropical storm that can bring powerful winds, heavy rainfall, and flooding.</p>
+                        <button class="resq-card-button"
+                                onclick="showGuide('typhoon')">View Safety Guide</button>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="resq-section">
+            <div class="resq-section-title">
+                <h2>Emergency Preparedness</h2>
+                <span>Things to prepare</span>
+            </div>
+
+            <div class="preparedness-grid">
+                <div class="preparedness-item">
+                    <span>🎒</span>
+                    <div>
+                        <h3>Emergency Kit</h3>
+                        <p>Prepare water, food, flashlight, batteries, and first-aid supplies.</p>
+                    </div>
+                </div>
+
+                <div class="preparedness-item">
+                    <span>📄</span>
+                    <div>
+                        <h3>Important Documents</h3>
+                        <p>Keep identification and important documents in a waterproof bag.</p>
+                    </div>
+                </div>
+
+                <div class="preparedness-item">
+                    <span>📱</span>
+                    <div>
+                        <h3>Communication</h3>
+                        <p>Keep your phone charged and save important emergency contacts.</p>
+                    </div>
+                </div>
+
+                <div class="preparedness-item">
+                    <span>📍</span>
+                    <div>
+                        <h3>Know Your Evacuation Area</h3>
+                        <p>Know the nearest safe areas and evacuation centers in your community.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="guide-modal" id="guideModal">
+            <div class="guide-modal-content">
+                <button class="guide-close" onclick="closeGuide()">×</button>
+                <span class="resq-eyebrow">SAFETY GUIDE</span>
+                <h2 id="guideTitle">Disaster Guide</h2>
+                <div id="guideContent"></div>
+            </div>
+        </div>
+
+    </main>
+
+    <nav class="resq-bottom-nav">
+        <a href="dashboard.html"><span>⌂</span>Home</a>
+        <a href="map.html"><span>⌖</span>Map</a>
+        <a href="contacts.html"><span>☎</span>Contacts</a>
+        <a href="alerts.html"><span>⚠</span>Alerts</a>
+    </nav>
+
+    <script>
+        const guides = {
+            flood: {
+                title: "Flood Safety Guide",
+                before: [
+                    "Prepare an emergency bag with food, water, medicine, and a flashlight.",
+                    "Know the nearest safe evacuation center.",
+                    "Monitor official weather and local government announcements."
+                ],
+                during: [
+                    "Move to higher ground when flooding begins.",
+                    "Avoid walking or driving through floodwater.",
+                    "Turn off electricity if it is safe to do so.",
+                    "Follow evacuation instructions from authorities."
+                ],
+                after: [
+                    "Return home only when authorities say it is safe.",
+                    "Avoid touching electrical equipment exposed to water.",
+                    "Drink safe water and avoid contaminated food."
+                ]
+            },
+            landslide: {
+                title: "Landslide Safety Guide",
+                before: [
+                    "Know whether your home is near a steep slope or landslide-prone area.",
+                    "Watch for cracks in the ground, leaning trees, or unusual water flow.",
+                    "Prepare an emergency bag and evacuation plan."
+                ],
+                during: [
+                    "Move away from the path of the landslide immediately.",
+                    "Do not cross an active landslide area.",
+                    "Follow evacuation instructions from local authorities."
+                ],
+                after: [
+                    "Stay away from the affected slope.",
+                    "Watch for additional movement or possible secondary landslides.",
+                    "Wait for authorities before returning to the area."
+                ]
+            },
+            typhoon: {
+                title: "Typhoon Safety Guide",
+                before: [
+                    "Monitor official weather bulletins and warnings.",
+                    "Secure loose objects around your home.",
+                    "Prepare food, drinking water, medicine, and a flashlight."
+                ],
+                during: [
+                    "Stay indoors and away from windows.",
+                    "Avoid flooded roads and coastal areas during dangerous conditions.",
+                    "Evacuate if authorities instruct you to do so."
+                ],
+                after: [
+                    "Avoid fallen power lines and damaged structures.",
+                    "Check your surroundings for hazards before going outside.",
+                    "Listen for official announcements before returning to affected areas."
+                ]
+            }
+        };
+
+        function showGuide(type) {
+            const guide = guides[type];
+
+            document.getElementById("guideTitle").textContent = guide.title;
+
+            document.getElementById("guideContent").innerHTML = `
+                <h3>Before</h3>
+                <ul>${guide.before.map(item => `<li>${item}</li>`).join("")}</ul>
+                <h3>During</h3>
+                <ul>${guide.during.map(item => `<li>${item}</li>`).join("")}</ul>
+                <h3>After</h3>
+                <ul>${guide.after.map(item => `<li>${item}</li>`).join("")}</ul>
+            `;
+
+            document.getElementById("guideModal").classList.add("show");
+        }
+
+        function closeGuide() {
+            document.getElementById("guideModal").classList.remove("show");
+        }
+    </script>
+
+</body>
+</html>

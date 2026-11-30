@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Alerts | RESQMAP</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="resq-page">
+
+    <header class="resq-topbar">
+        <a href="dashboard.html" class="resq-brand">RESQMAP</a>
+        <a href="login.html" class="resq-logout">Logout</a>
+    </header>
+
+    <main class="resq-container">
+
+        <section class="resq-heading">
+            <span class="resq-eyebrow">STAY UPDATED. STAY SAFE.</span>
+            <h1>Emergency Alerts</h1>
+            <p>View important disaster warnings and emergency announcements.</p>
+        </section>
+
+        <section class="alert-status-banner">
+            <div class="alert-status-icon">🔔</div>
+            <div>
+                <span>ALERT CENTER</span>
+                <h2>Emergency Announcements</h2>
+                <p>Check official announcements before making safety decisions.</p>
+            </div>
+        </section>
+
+        <section class="alert-filter-section">
+            <h2>Filter Alerts</h2>
+            <div class="alert-filters">
+                <button class="alert-filter active" onclick="filterAlerts('all', this)">All</button>
+                <button class="alert-filter" onclick="filterAlerts('warning', this)">Warnings</button>
+                <button class="alert-filter" onclick="filterAlerts('advisory', this)">Advisories</button>
+                <button class="alert-filter" onclick="filterAlerts('information', this)">Information</button>
+            </div>
+        </section>
+
+        <section class="resq-section">
+            <div class="resq-section-title">
+                <h2>Recent Alerts</h2>
+                <span id="alertCount">3 sample alerts</span>
+            </div>
+
+            <div class="alert-list" id="alertList">
+
+                <article class="alert-card" data-type="warning">
+                    <div class="alert-card-top">
+                        <span class="alert-tag warning-tag">WARNING</span>
+                        <span class="alert-date">SAMPLE ALERT</span>
+                    </div>
+                    <h3>Heavy Rainfall Warning</h3>
+                    <p>Residents in flood-prone areas should monitor water levels and prepare for possible evacuation.</p>
+                    <div class="alert-card-footer">
+                        <span>📍 Sample community area</span>
+                        <span>⚠️ Weather</span>
+                    </div>
+                </article>
+
+                <article class="alert-card" data-type="advisory">
+                    <div class="alert-card-top">
+                        <span class="alert-tag advisory-tag">ADVISORY</span>
+                        <span class="alert-date">SAMPLE ALERT</span>
+                    </div>
+                    <h3>Landslide Preparedness Advisory</h3>
+                    <p>Residents near steep slopes should watch for ground cracks and follow evacuation instructions from authorities.</p>
+                    <div class="alert-card-footer">
+                        <span>📍 Sample community area</span>
+                        <span>⛰️ Landslide</span>
+                    </div>
+                </article>
+
+                <article class="alert-card" data-type="information">
+                    <div class="alert-card-top">
+                        <span class="alert-tag information-tag">INFORMATION</span>
+                        <span class="alert-date">SAMPLE ALERT</span>
+                    </div>
+                    <h3>Emergency Preparedness Reminder</h3>
+                    <p>Prepare an emergency kit, save important contact numbers, and identify your nearest evacuation center.</p>
+                    <div class="alert-card-footer">
+                        <span>📍 Community reminder</span>
+                        <span>🛡️ Preparedness</span>
+                    </div>
+                </article>
+
+            </div>
+
+            <div class="no-alerts" id="noAlerts" style="display:none;">
+                <span>🔍</span>
+                <h3>No alerts found</h3>
+                <p>There are no alerts under this category.</p>
+            </div>
+        </section>
+
+        <div class="resq-note">
+            <strong>Important</strong>
+            <p>These are demonstration entries only. RESQMAP must be connected to an authorized alert source or an admin posting system before showing real emergency alerts.</p>
+        </div>
+
+    </main>
+
+    <nav class="resq-bottom-nav">
+        <a href="dashboard.html"><span>⌂</span>Home</a>
+        <a href="map.html"><span>⌖</span>Map</a>
+        <a href="contacts.html"><span>☎</span>Contacts</a>
+        <a href="alerts.html" class="active"><span>⚠</span>Alerts</a>
+    </nav>
+
+    <script>
+        function filterAlerts(type, button) {
+            const alerts = document.querySelectorAll(".alert-card");
+            let visibleCount = 0;
+
+            document.querySelectorAll(".alert-filter").forEach(btn => {
+                btn.classList.remove("active");
+            });
+
+            button.classList.add("active");
+
+            alerts.forEach(alert => {
+                const show = type === "all" || alert.dataset.type === type;
+                alert.style.display = show ? "block" : "none";
+
+                if (show) visibleCount++;
+            });
+
+            document.getElementById("alertCount").textContent =
+                visibleCount + " sample alert" + (visibleCount === 1 ? "" : "s");
+
+            document.getElementById("noAlerts").style.display =
+                visibleCount === 0 ? "block" : "none";
+        }
+    </script>
+
+</body>
+</html>
